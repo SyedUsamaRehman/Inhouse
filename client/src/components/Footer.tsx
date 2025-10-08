@@ -1,5 +1,6 @@
 import { Link } from 'wouter';
 import { Building2, Mail, Phone, MapPin } from 'lucide-react';
+import logoImage from '@assets/WhatsApp Image 2025-10-08 at 5.27.05 PM_1759926462584.jpeg';
 
 export default function Footer() {
   return (
@@ -8,50 +9,52 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <Building2 className="h-6 w-6 text-primary" />
-              <h3 className="text-xl font-bold font-mono">Inhouse</h3>
+              <img src={logoImage} alt="Inhouse.pk" className="h-8 w-auto" />
             </div>
             <p className="text-muted-foreground text-sm">
-              Your trusted partner for premium services and products. Transforming spaces with quality and expertise.
+              Your trusted partner for digital and physical services. Transforming businesses with quality and expertise.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Services</h4>
+            <h4 className="font-semibold mb-4">Digital Services</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/services/signboard">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-signboard">
-                    Signboard
-                  </a>
+                <Link href="/services/video-editing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-video-editing">
+                  Video Editing
                 </Link>
               </li>
               <li>
-                <Link href="/services/printing">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-printing">
-                    Printing Services
-                  </a>
+                <Link href="/services/digital-marketing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-digital-marketing">
+                  Digital Marketing
+                </Link>
+              </li>
+            </ul>
+            <h4 className="font-semibold mb-4 mt-6">Physical Services</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/services/signboard" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-signboard">
+                  Signboard
                 </Link>
               </li>
               <li>
-                <Link href="/services/interior">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-interior">
-                    Interior Designing
-                  </a>
+                <Link href="/services/printing" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-printing">
+                  Printing Services
                 </Link>
               </li>
               <li>
-                <Link href="/services/construction">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-construction">
-                    Construction
-                  </a>
+                <Link href="/services/interior" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-interior">
+                  Interior Design
                 </Link>
               </li>
               <li>
-                <Link href="/services/cladding">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-cladding">
-                    Cladding Services
-                  </a>
+                <Link href="/services/construction" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-construction">
+                  Construction
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/cladding" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-cladding">
+                  Cladding
                 </Link>
               </li>
             </ul>
@@ -61,17 +64,13 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/products">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-products">
-                    Products
-                  </a>
+                <Link href="/products" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-products">
+                  Products
                 </Link>
               </li>
               <li>
-                <Link href="/contact">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">
-                    Contact Us
-                  </a>
+                <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="footer-link-contact">
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -82,22 +81,22 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>+92 (XXX) XXX-XXXX</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                <span>info@inhouse.com</span>
+                <span>info@inhouse.pk</span>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
-                <span>123 Business Ave, City</span>
+                <span>Pakistan</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Inhouse. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Inhouse.pk. All rights reserved.</p>
         </div>
       </div>
     </footer>

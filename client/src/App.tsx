@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
+import VideoEditing from "@/pages/services/VideoEditing";
+import DigitalMarketing from "@/pages/services/DigitalMarketing";
 import Signboard from "@/pages/services/Signboard";
 import Printing from "@/pages/services/Printing";
 import Interior from "@/pages/services/Interior";
@@ -22,6 +24,8 @@ function Router() {
       <main className="flex-grow">
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/services/video-editing" component={VideoEditing} />
+          <Route path="/services/digital-marketing" component={DigitalMarketing} />
           <Route path="/services/signboard" component={Signboard} />
           <Route path="/services/printing" component={Printing} />
           <Route path="/services/interior" component={Interior} />

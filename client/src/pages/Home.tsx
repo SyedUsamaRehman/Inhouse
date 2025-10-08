@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import Hero from '@/components/Hero';
 import ServiceCard from '@/components/ServiceCard';
 import ProductCard from '@/components/ProductCard';
-import { Megaphone, Printer, Pencil, HardHat, Building2 } from 'lucide-react';
+import { Video, TrendingUp, Megaphone, Printer, Pencil, HardHat, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
@@ -12,7 +12,22 @@ import interiorImage from '@assets/generated_images/Interior_design_service_imag
 import constructionImage from '@assets/generated_images/Construction_service_image_e928a4a6.png';
 import claddingImage from '@assets/generated_images/Cladding_service_image_4a7ce52e.png';
 
-const services = [
+const digitalServices = [
+  {
+    title: 'Video Editing',
+    description: 'Professional video editing and post-production services that bring your stories to life.',
+    icon: Video,
+    path: '/services/video-editing',
+  },
+  {
+    title: 'Digital Marketing',
+    description: 'Strategic digital marketing solutions to grow your business and reach your target audience.',
+    icon: TrendingUp,
+    path: '/services/digital-marketing',
+  },
+];
+
+const physicalServices = [
   {
     title: 'Signboard',
     description: 'Professional signage solutions that make your business stand out with premium quality materials.',
@@ -67,14 +82,37 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-mono mb-4">Our Services</h2>
+            <h2 className="text-3xl md:text-4xl font-bold font-mono mb-4">Digital Services</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive solutions for all your business needs, delivered with expertise and precision
+              Modern digital solutions to elevate your online presence
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+            {digitalServices.map((service, index) => (
+              <ServiceCard
+                key={service.path}
+                {...service}
+                delay={index * 0.1}
+              />
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold font-mono mb-4">Physical Services</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Professional physical services for your business infrastructure
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, index) => (
+            {physicalServices.map((service, index) => (
               <ServiceCard
                 key={service.path}
                 {...service}

@@ -7,9 +7,17 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
+import logoImage from '@assets/WhatsApp Image 2025-10-08 at 5.27.05 PM_1759926462584.jpeg';
 
-const services = [
+const digitalServices = [
+  { name: 'Video Editing', path: '/services/video-editing' },
+  { name: 'Digital Marketing', path: '/services/digital-marketing' },
+];
+
+const physicalServices = [
   { name: 'Signboard', path: '/services/signboard' },
   { name: 'Printing Services', path: '/services/printing' },
   { name: 'Interior Designing', path: '/services/interior' },
@@ -26,8 +34,8 @@ export default function Header() {
       <div className="container mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" data-testid="link-home">
-            <div className="flex items-center space-x-2 cursor-pointer hover-elevate active-elevate-2 px-3 py-2 rounded-md -ml-3">
-              <h1 className="text-2xl font-bold font-mono text-primary">Inhouse</h1>
+            <div className="flex items-center space-x-3 cursor-pointer hover-elevate active-elevate-2 px-3 py-2 rounded-md -ml-3">
+              <img src={logoImage} alt="Inhouse" className="h-10 w-auto" />
             </div>
           </Link>
 
@@ -39,8 +47,18 @@ export default function Header() {
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="w-56">
-                {services.map((service) => (
+              <DropdownMenuContent align="center" className="w-64">
+                <DropdownMenuLabel>Digital Services</DropdownMenuLabel>
+                {digitalServices.map((service) => (
+                  <DropdownMenuItem key={service.path} asChild>
+                    <Link href={service.path} data-testid={`link-service-${service.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <span className="cursor-pointer w-full">{service.name}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>Physical Services</DropdownMenuLabel>
+                {physicalServices.map((service) => (
                   <DropdownMenuItem key={service.path} asChild>
                     <Link href={service.path} data-testid={`link-service-${service.name.toLowerCase().replace(/\s+/g, '-')}`}>
                       <span className="cursor-pointer w-full">{service.name}</span>
@@ -75,8 +93,22 @@ export default function Header() {
         <div className="md:hidden border-t bg-background" data-testid="mobile-menu">
           <div className="container mx-auto px-6 py-4 space-y-2">
             <div className="space-y-1">
-              <p className="text-sm font-medium text-muted-foreground px-3 py-2">Services</p>
-              {services.map((service) => (
+              <p className="text-sm font-semibold text-foreground px-3 py-2">Digital Services</p>
+              {digitalServices.map((service) => (
+                <Link key={service.path} href={service.path}>
+                  <button
+                    className="w-full text-left px-3 py-2 rounded-md hover-elevate active-elevate-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    data-testid={`mobile-link-${service.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    {service.name}
+                  </button>
+                </Link>
+              ))}
+            </div>
+            <div className="space-y-1 pt-2 border-t">
+              <p className="text-sm font-semibold text-foreground px-3 py-2">Physical Services</p>
+              {physicalServices.map((service) => (
                 <Link key={service.path} href={service.path}>
                   <button
                     className="w-full text-left px-3 py-2 rounded-md hover-elevate active-elevate-2"
